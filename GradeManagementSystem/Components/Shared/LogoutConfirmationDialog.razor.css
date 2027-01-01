@@ -4,7 +4,7 @@
     display: grid;
     padding: 1rem;
     place-items: center;
-    background: rgba(13, 27, 48, 0.56);
+    background: var(--app-dialog-backdrop);
     inset: 0;
     backdrop-filter: blur(3px);
 }
@@ -12,10 +12,11 @@
 .logout-dialog {
     width: min(100%, 26rem);
     padding: 1.75rem;
-    border: 1px solid #e5eaf1;
+    border: 1px solid var(--app-border);
     border-radius: 1rem;
-    background: #fff;
-    box-shadow: 0 1.5rem 4rem rgba(12, 30, 56, 0.22);
+    color: var(--app-text);
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow);
 }
 
 .logout-dialog-icon {
@@ -25,8 +26,8 @@
     margin-bottom: 1.15rem;
     place-items: center;
     border-radius: 0.85rem;
-    color: #245f9f;
-    background: #eaf2fb;
+    color: var(--app-accent);
+    background: var(--app-surface-subtle);
 }
 
 .logout-dialog-icon svg {
@@ -41,7 +42,7 @@
 
 .logout-dialog h2 {
     margin: 0;
-    color: #18243a;
+    color: var(--app-text);
     font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.025em;
@@ -49,14 +50,14 @@
 
 .logout-dialog p {
     margin: 0.7rem 0 0;
-    color: #59677c;
+    color: var(--app-muted);
     font-size: 0.92rem;
     line-height: 1.55;
 }
 
 .logout-dialog .logout-dialog-note {
     margin-top: 0.85rem;
-    color: #8792a3;
+    color: var(--app-muted);
     font-size: 0.78rem;
 }
 
@@ -79,26 +80,26 @@
 }
 
 .logout-cancel-button {
-    border-color: #dce4ef !important;
-    color: #34435a;
-    background: #fff;
+    border-color: var(--app-border) !important;
+    color: var(--app-text);
+    background: var(--app-surface);
 }
 
 .logout-cancel-button:hover {
-    background: #f6f8fc;
+    background: var(--app-surface-subtle);
 }
 
 .logout-confirm-button {
-    color: #fff;
-    background: #245f9f;
+    color: var(--app-button-text);
+    background: var(--app-button-primary);
 }
 
 .logout-confirm-button:hover {
-    background: #194d85;
+    background: var(--app-button-primary-hover);
 }
 
 .logout-dialog-actions button:focus-visible {
-    outline: 3px solid rgba(42, 115, 197, 0.35);
+    outline: 3px solid var(--app-focus-ring);
     outline-offset: 2px;
 }
 

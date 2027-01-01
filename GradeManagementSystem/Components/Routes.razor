@@ -1,25 +1,47 @@
-﻿@inject GradeManagementSystem.Services.IAuthSession AuthSession
+﻿@implements IDisposable
+@inject GradeManagementSystem.Services.IAuthSession AuthSession
+@inject GradeManagementSystem.Services.ThemeService ThemeService
 
-@if (_isInitialized)
-{
-    <Router AppAssembly="typeof(MauiProgram).Assembly" NotFoundPage="typeof(Pages.NotFound)">
-        <Found Context="routeData">
-            <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
-            <FocusOnNavigate RouteData="routeData" Selector="h1" />
-        </Found>
-    </Router>
-}
-else
-{
-    <div class="auth-startup" role="status">Preparing secure sign-in…</div>
-}
+<div class="app-theme" data-theme="@ThemeService.CurrentTheme">
+    <div class="status-bar-safe-area"></div>
+
+    @if (_isInitialized)
+    {
+        <Router AppAssembly="typeof(MauiProgram).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+            <Found Context="routeData">
+                <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+                <FocusOnNavigate RouteData="routeData" Selector="h1" />
+            </Found>
+        </Router>
+    }
+    else
+    {
+        <div class="auth-startup" role="status">Preparing secure sign-in…</div>
+    }
+</div>
 
 @code {
     private bool _isInitialized;
 
+    protected override void OnInitialized()
+    {
+        ThemeService.ThemeChanged += HandleThemeChangedAsync;
+    }
+
     protected override async Task OnInitializedAsync()
     {
+        ThemeService.Initialize();
         await AuthSession.InitializeAsync();
         _isInitialized = true;
+    }
+
+    private Task HandleThemeChangedAsync()
+    {
+        return InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        ThemeService.ThemeChanged -= HandleThemeChangedAsync;
     }
 }

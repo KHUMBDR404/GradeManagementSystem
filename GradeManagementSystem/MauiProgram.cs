@@ -23,6 +23,7 @@ namespace GradeManagementSystem
             builder.Services.AddSingleton<ISecureStorage>(SecureStorage.Default);
             builder.Services.AddSingleton<IAuthService, AuthService>();
             builder.Services.AddSingleton<IAuthSession, AuthSession>();
+            builder.Services.AddSingleton<ThemeService>();
 
 #if DEBUG
     		builder.Services.AddBlazorWebViewDeveloperTools();

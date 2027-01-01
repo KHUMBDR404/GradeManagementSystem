@@ -1,5 +1,6 @@
 ﻿<script type="module" src="Components/Layout/NavMenu.razor.js"></script>
 @inject GradeManagementSystem.Services.IAuthSession AuthSession
+@inject GradeManagementSystem.Services.ThemeService ThemeService
 @using GradeManagementSystem.Components.Shared
 
 <div class="top-row ps-3 navbar navbar-dark">
@@ -30,6 +31,26 @@
     </nav>
 
     <div class="logout-action">
+        <button class="theme-toggle-button"
+                type="button"
+        @onclick="ThemeService.ToggleThemeAsync"
+                aria-label="@ThemeService.ToggleLabel">
+            @if (ThemeService.IsDarkMode)
+            {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                </svg>
+                <span>Light mode</span>
+            }
+            else
+            {
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z" />
+                </svg>
+                <span>Dark mode</span>
+            }
+        </button>
         <button class="logout-nav-button" type="button" @onclick="() => _showLogoutConfirmation = true">
             <span class="logout-nav-icon" aria-hidden="true">↪</span>
             Logout

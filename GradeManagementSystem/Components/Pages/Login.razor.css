@@ -1,14 +1,14 @@
 .login-page {
-    --ink: #18243a;
-    --muted: #68768c;
-    --accent: #2a73c5;
-    --line: #dce4ef;
+    --ink: var(--app-text);
+    --muted: var(--app-muted);
+    --accent: var(--app-accent);
+    --line: var(--app-border);
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(400px, 0.92fr);
     min-height: 100vh;
     min-height: 100dvh;
     color: var(--ink);
-    background: #f6f8fc;
+    background: var(--app-page-bg);
 }
 
 .brand-panel {
@@ -18,7 +18,7 @@
     overflow: hidden;
     padding: clamp(2rem, 5vw, 5rem);
     color: #fff;
-    background: linear-gradient(145deg, #10264b 0%, #173d70 58%, #2468a5 100%);
+    background: linear-gradient(145deg, var(--app-login-brand-start) 0%, var(--app-login-brand-middle) 58%, var(--app-login-brand-end) 100%);
 }
 
 .brand-content {
@@ -137,9 +137,9 @@
 }
 
 .mobile-brand-lockup .logo-placeholder {
-    border-color: #d9e6f5;
-    color: #215d9f;
-    background: #eaf2fb;
+    border-color: var(--app-placeholder-border);
+    color: var(--app-placeholder-text);
+    background: var(--app-placeholder-bg);
 }
 
 .form-kicker {
@@ -167,7 +167,7 @@
 .field-group label {
     display: block;
     margin-bottom: 0.55rem;
-    color: #34435a;
+    color: var(--app-text);
     font-size: 0.86rem;
     font-weight: 650;
 }
@@ -180,19 +180,19 @@
     border-radius: 0.7rem;
     outline: none;
     color: var(--ink);
-    background: #fff;
+    background: var(--app-input-bg);
     font: inherit;
     font-size: 0.92rem;
     transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .form-input::placeholder {
-    color: #9aa6b8;
+    color: var(--app-input-placeholder);
 }
 
 .form-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(42, 115, 197, 0.13);
+    box-shadow: 0 0 0 3px var(--app-focus-ring);
 }
 
 .password-input-wrap {
@@ -213,7 +213,7 @@
     padding: 0.3rem;
     transform: translateY(-50%);
     border: 0;
-    color: #64748b;
+    color: var(--app-muted);
     background: transparent;
     font-size: 0.8rem;
     font-weight: 650;
@@ -245,7 +245,7 @@
 .field-group ::deep .validation-message {
     display: block;
     margin-top: 0.4rem;
-    color: #b42318;
+    color: var(--app-danger);
     font-size: 0.8rem;
 }
 
@@ -262,15 +262,15 @@
 }
 
 .feedback-error {
-    border-color: #f2c4c0;
-    color: #8f241d;
-    background: #fff5f4;
+    border-color: var(--app-danger-border);
+    color: var(--app-danger);
+    background: var(--app-danger-bg);
 }
 
 .feedback-success {
-    border-color: #b7dfcb;
-    color: #176642;
-    background: #f0faf4;
+    border-color: var(--app-success-border);
+    color: var(--app-success);
+    background: var(--app-success-bg);
 }
 
 .feedback-icon {
@@ -297,7 +297,7 @@
     border: 0;
     border-radius: 0.7rem;
     color: #fff;
-    background: linear-gradient(100deg, #1f5fa7, #2e7dca);
+    background: linear-gradient(100deg, var(--app-button-primary), var(--app-button-primary-hover));
     box-shadow: 0 0.55rem 1.2rem rgba(31, 95, 167, 0.2);
     font: inherit;
     font-size: 0.95rem;
@@ -311,7 +311,7 @@
 }
 
 .login-button:focus-visible {
-    outline: 3px solid rgba(42, 115, 197, 0.35);
+    outline: 3px solid var(--app-focus-ring);
     outline-offset: 3px;
 }
 
@@ -340,7 +340,7 @@
     justify-content: center;
     gap: 0.5rem;
     margin: 1.6rem 0 0;
-    color: #8491a4;
+    color: var(--app-muted);
     font-size: 0.78rem;
 }
 
