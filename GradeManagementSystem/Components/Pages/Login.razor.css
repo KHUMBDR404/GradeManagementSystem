@@ -1,0 +1,424 @@
+.login-page {
+    --ink: #18243a;
+    --muted: #68768c;
+    --accent: #2a73c5;
+    --line: #dce4ef;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(400px, 0.92fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--ink);
+    background: #f6f8fc;
+}
+
+.brand-panel {
+    position: relative;
+    display: flex;
+    min-height: 100%;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 5rem);
+    color: #fff;
+    background: linear-gradient(145deg, #10264b 0%, #173d70 58%, #2468a5 100%);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(100%, 35rem);
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+
+.brand-lockup,
+.mobile-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.logo-placeholder {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 1rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+}
+
+.brand-name {
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+}
+
+.brand-message {
+    max-width: 31rem;
+    margin: auto 0;
+    padding: 5rem 0;
+}
+
+.brand-kicker,
+.form-kicker {
+    color: #86bdf1;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+}
+
+.brand-message h2 {
+    margin: 1.25rem 0 1rem;
+    font-size: clamp(2.5rem, 4.5vw, 4.4rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+}
+
+.brand-message p {
+    max-width: 28rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.brand-footer {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.82rem;
+}
+
+.brand-orb {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.brand-orb-primary {
+    top: 9%;
+    right: -10rem;
+    width: 29rem;
+    height: 29rem;
+    box-shadow: 0 0 0 3rem rgba(255, 255, 255, 0.025), 0 0 0 6rem rgba(255, 255, 255, 0.02);
+}
+
+.brand-orb-secondary {
+    bottom: -16rem;
+    left: -12rem;
+    width: 32rem;
+    height: 32rem;
+    box-shadow: 0 0 0 3rem rgba(255, 255, 255, 0.025);
+}
+
+.form-panel {
+    display: grid;
+    min-width: 0;
+    place-items: center;
+    padding: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.login-card {
+    width: min(100%, 27rem);
+}
+
+.mobile-brand-lockup {
+    display: none;
+    margin-bottom: 3rem;
+    color: var(--ink);
+}
+
+.mobile-brand-lockup .logo-placeholder {
+    border-color: #d9e6f5;
+    color: #215d9f;
+    background: #eaf2fb;
+}
+
+.form-kicker {
+    margin: 0 0 0.85rem;
+    color: var(--accent);
+}
+
+.login-card h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3vw, 2.55rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+}
+
+.form-intro {
+    margin: 0.7rem 0 2.25rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+}
+
+.field-group {
+    margin-bottom: 1.35rem;
+}
+
+.field-group label {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: #34435a;
+    font-size: 0.86rem;
+    font-weight: 650;
+}
+
+.form-input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    outline: none;
+    color: var(--ink);
+    background: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-input::placeholder {
+    color: #9aa6b8;
+}
+
+.form-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(42, 115, 197, 0.13);
+}
+
+.password-input-wrap {
+    position: relative;
+}
+
+.password-input {
+    padding-right: 5.4rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem;
+    transform: translateY(-50%);
+    border: 0;
+    color: #64748b;
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: var(--accent);
+}
+
+.password-toggle:focus-visible {
+    border-radius: 0.35rem;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.password-toggle svg,
+.login-button svg,
+.security-note svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.field-group ::deep .validation-message {
+    display: block;
+    margin-top: 0.4rem;
+    color: #b42318;
+    font-size: 0.8rem;
+}
+
+.feedback {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin: 0.15rem 0 1.25rem;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid;
+    border-radius: 0.65rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.feedback-error {
+    border-color: #f2c4c0;
+    color: #8f241d;
+    background: #fff5f4;
+}
+
+.feedback-success {
+    border-color: #b7dfcb;
+    color: #176642;
+    background: #f0faf4;
+}
+
+.feedback-icon {
+    display: grid;
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    font-weight: 750;
+}
+
+.login-button {
+    display: flex;
+    width: 100%;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.7rem;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 0.7rem;
+    color: #fff;
+    background: linear-gradient(100deg, #1f5fa7, #2e7dca);
+    box-shadow: 0 0.55rem 1.2rem rgba(31, 95, 167, 0.2);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.login-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 0.75rem 1.5rem rgba(31, 95, 167, 0.25);
+}
+
+.login-button:focus-visible {
+    outline: 3px solid rgba(42, 115, 197, 0.35);
+    outline-offset: 3px;
+}
+
+.login-button:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.login-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.loading-indicator {
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+}
+
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1.6rem 0 0;
+    color: #8491a4;
+    font-size: 0.78rem;
+}
+
+.security-note svg {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 900px) {
+    .login-page {
+        grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+    }
+
+    .brand-panel {
+        padding: 2.5rem;
+    }
+
+    .brand-message h2 {
+        font-size: clamp(2.25rem, 5vw, 3.4rem);
+    }
+
+    .form-panel {
+        padding: 2.5rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .login-page {
+        display: block;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .brand-panel {
+        display: none;
+    }
+
+    .form-panel {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 2.25rem 1.35rem;
+    }
+
+    .login-card {
+        width: min(100%, 27rem);
+    }
+
+    .mobile-brand-lockup {
+        display: flex;
+        margin-bottom: 3rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .form-panel {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .password-toggle {
+        right: 0.55rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

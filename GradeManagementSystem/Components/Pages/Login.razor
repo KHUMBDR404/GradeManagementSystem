@@ -1,0 +1,173 @@
+@page "/"
+@page "/login"
+@layout Layout.LoginLayout
+@using System.ComponentModel.DataAnnotations
+@using GradeManagementSystem.Services
+@inject IAuthService AuthService
+
+<PageTitle>Sign in | Student Grade Management System</PageTitle>
+
+<div class="login-page">
+    <section class="brand-panel" aria-label="Student Grade Management System">
+        <div class="brand-content">
+            <div class="brand-lockup">
+                <div class="logo-placeholder" aria-hidden="true">SG</div>
+                <span class="brand-name">Student Grade<br />Management System</span>
+            </div>
+
+            <div class="brand-message">
+                <span class="brand-kicker">ACADEMIC PORTAL</span>
+                <h2>A dedicated space for your academic journey.</h2>
+                <p>Sign in to continue to your student grade management system.</p>
+            </div>
+
+            <p class="brand-footer">A secure sign-in experience for your institution.</p>
+        </div>
+        <div class="brand-orb brand-orb-primary" aria-hidden="true"></div>
+        <div class="brand-orb brand-orb-secondary" aria-hidden="true"></div>
+    </section>
+
+    <section class="form-panel" aria-labelledby="login-heading">
+        <div class="login-card">
+            <div class="mobile-brand-lockup">
+                <div class="logo-placeholder" aria-hidden="true">SG</div>
+                <span class="brand-name">Student Grade<br />Management System</span>
+            </div>
+
+            <p class="form-kicker">STUDENT PORTAL</p>
+            <h1 id="login-heading">Welcome back</h1>
+            <p class="form-intro">Enter your account details to sign in.</p>
+
+            <EditForm Model="_form" OnValidSubmit="HandleSubmitAsync">
+                <DataAnnotationsValidator />
+
+                <div class="field-group">
+                    <label for="username">Username or email</label>
+                    <InputText id="username"
+                               class="form-input"
+                               @bind-Value="_form.Username"
+                               autocomplete="username"
+                               placeholder="Enter your username or email"
+                               aria-required="true" />
+                    <ValidationMessage For="@(() => _form.Username)" />
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-wrap">
+                        <InputText id="password"
+                                   class="form-input password-input"
+                                   type="@PasswordInputType"
+                                   @bind-Value="_form.Password"
+                                   autocomplete="current-password"
+                                   placeholder="Enter your password"
+                                   aria-required="true" />
+                        <button class="password-toggle"
+                                type="button"
+                                @onclick="TogglePasswordVisibility"
+                                aria-label="@PasswordToggleLabel"
+                                aria-pressed="@_showPassword">
+                            @if (_showPassword)
+                            {
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 3l18 18M10.6 10.7a2 2 0 0 0 2.7 2.7M9.9 5.2A10.9 10.9 0 0 1 12 5c5 0 8.5 4.1 9.5 7-.3 1-1 2.1-2 3.2M6.2 6.2C3.8 7.7 2.7 9.8 2.5 12c.9 2.9 4.4 7 9.5 7 1 0 2-.2 2.8-.5" />
+                                </svg>
+                            }
+                            else
+                            {
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            }
+                            <span>@(_showPassword ? "Hide" : "Show")</span>
+                        </button>
+                    </div>
+                    <ValidationMessage For="@(() => _form.Password)" />
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(_feedback))
+                {
+                    <div class="feedback @(_feedbackIsError ? "feedback-error" : "feedback-success")"
+                         role="@(_feedbackIsError ? "alert" : "status")"
+                         aria-live="polite">
+                        <span class="feedback-icon" aria-hidden="true">!</span>
+                        <span>@_feedback</span>
+                    </div>
+                }
+
+                <button class="login-button" type="submit" disabled="@_isSubmitting">
+                    @if (_isSubmitting)
+                    {
+                        <span class="loading-indicator" aria-hidden="true"></span>
+                        <span>Signing in…</span>
+                    }
+                    else
+                    {
+                        <span>Sign in</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14m-6-6 6 6-6 6" />
+                        </svg>
+                    }
+                </button>
+            </EditForm>
+
+            <p class="security-note">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="10" width="16" height="11" rx="2" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+                </svg>
+                Your credentials are not saved by this app.
+            </p>
+        </div>
+    </section>
+</div>
+
+@code {
+    private readonly LoginFormModel _form = new();
+    private bool _showPassword;
+    private bool _isSubmitting;
+    private bool _feedbackIsError = true;
+    private string? _feedback;
+
+    private string PasswordInputType => _showPassword ? "text" : "password";
+    private string PasswordToggleLabel => _showPassword ? "Hide password" : "Show password";
+
+    private void TogglePasswordVisibility()
+    {
+        _showPassword = !_showPassword;
+    }
+
+    private async Task HandleSubmitAsync()
+    {
+        _feedback = null;
+        _isSubmitting = true;
+
+        try
+        {
+            var result = await AuthService.LoginAsync(new LoginRequest
+            {
+                Username = _form.Username.Trim(),
+                Password = _form.Password
+            });
+
+            _feedbackIsError = !result.IsAuthenticated;
+            _feedback = result.IsAuthenticated
+                ? "Your credentials were verified. Session handling is not included in this stage."
+                : result.ErrorMessage ?? "Unable to sign in. Please try again.";
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+    private sealed class LoginFormModel
+    {
+        [Required(ErrorMessage = "Enter your username or email.")]
+        public string Username { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Enter your password.")]
+        public string Password { get; set; } = string.Empty;
+    }
+}
