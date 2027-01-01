@@ -1,31 +1,30 @@
-using System.Text.Json.Serialization;
-
 namespace GradeManagementSystem.Services;
 
 public sealed class LoginRequest
 {
-    [JsonPropertyName("username")]
     public string Username { get; init; } = string.Empty;
 
-    [JsonPropertyName("password")]
     public string Password { get; init; } = string.Empty;
 }
 
-public sealed class LoginResponse
+public sealed class AdministratorSetupRequest
 {
-    [JsonPropertyName("accessToken")]
-    public string? AccessToken { get; init; }
+    public string Username { get; init; } = string.Empty;
 
-    [JsonPropertyName("tokenType")]
-    public string? TokenType { get; init; }
-
-    [JsonPropertyName("expiresAtUtc")]
-    public DateTimeOffset? ExpiresAtUtc { get; init; }
+    public string Password { get; init; } = string.Empty;
 }
 
-public sealed record AuthResult(bool IsAuthenticated, string? ErrorMessage, LoginResponse? Response)
+public sealed record AuthResult(
+    bool Succeeded,
+    bool IsAuthenticated,
+    string? ErrorMessage,
+    string? Username)
 {
-    public static AuthResult Success(LoginResponse response) => new(true, null, response);
+    public static AuthResult Authenticated(string username) => new(true, true, null, username);
 
-    public static AuthResult Failure(string errorMessage) => new(false, errorMessage, null);
+    public static AuthResult AccountCreated(string username) => new(true, false, null, username);
+
+    public static AuthResult Failure(string errorMessage) => new(false, false, errorMessage, null);
 }
+
+public sealed record AuthServiceStatus(bool IsSetupRequired, string? ErrorMessage);

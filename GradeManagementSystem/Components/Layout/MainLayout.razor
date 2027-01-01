@@ -1,17 +1,62 @@
 ﻿@inherits LayoutComponentBase
+@implements IDisposable
+@inject GradeManagementSystem.Services.IAuthSession AuthSession
+@inject NavigationManager Navigation
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
-
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+@if (_isAuthenticated)
+{
+    <div class="page">
+        <div class="sidebar">
+            <NavMenu />
         </div>
 
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
-</div>
+        <main>
+            <div class="top-row px-4">
+                <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+            </div>
+
+            <article class="content px-4">
+                @Body
+            </article>
+        </main>
+    </div>
+}
+
+@code {
+    private bool _isAuthenticated;
+
+    protected override void OnInitialized()
+    {
+        AuthSession.AuthenticationStateChanged += HandleAuthenticationStateChanged;
+        UpdateAuthenticationState();
+    }
+
+    protected override void OnParametersSet()
+    {
+        UpdateAuthenticationState();
+    }
+
+    private void HandleAuthenticationStateChanged()
+    {
+        _ = InvokeAsync(() =>
+        {
+            UpdateAuthenticationState();
+            StateHasChanged();
+        });
+    }
+
+    private void UpdateAuthenticationState()
+    {
+        _isAuthenticated = AuthSession.IsAuthenticated;
+
+        if (!_isAuthenticated)
+        {
+            Navigation.NavigateTo("/login", replace: true);
+        }
+    }
+
+    public void Dispose()
+    {
+        AuthSession.AuthenticationStateChanged -= HandleAuthenticationStateChanged;
+    }
+}

@@ -1,0 +1,117 @@
+.logout-dialog-backdrop {
+    position: fixed;
+    z-index: 1100;
+    display: grid;
+    padding: 1rem;
+    place-items: center;
+    background: rgba(13, 27, 48, 0.56);
+    inset: 0;
+    backdrop-filter: blur(3px);
+}
+
+.logout-dialog {
+    width: min(100%, 26rem);
+    padding: 1.75rem;
+    border: 1px solid #e5eaf1;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 1.5rem 4rem rgba(12, 30, 56, 0.22);
+}
+
+.logout-dialog-icon {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    margin-bottom: 1.15rem;
+    place-items: center;
+    border-radius: 0.85rem;
+    color: #245f9f;
+    background: #eaf2fb;
+}
+
+.logout-dialog-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.logout-dialog h2 {
+    margin: 0;
+    color: #18243a;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.logout-dialog p {
+    margin: 0.7rem 0 0;
+    color: #59677c;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.logout-dialog .logout-dialog-note {
+    margin-top: 0.85rem;
+    color: #8792a3;
+    font-size: 0.78rem;
+}
+
+.logout-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.7rem;
+    margin-top: 1.6rem;
+}
+
+.logout-dialog-actions button {
+    min-height: 2.7rem;
+    padding: 0.65rem 0.95rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 650;
+    transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.logout-cancel-button {
+    border-color: #dce4ef !important;
+    color: #34435a;
+    background: #fff;
+}
+
+.logout-cancel-button:hover {
+    background: #f6f8fc;
+}
+
+.logout-confirm-button {
+    color: #fff;
+    background: #245f9f;
+}
+
+.logout-confirm-button:hover {
+    background: #194d85;
+}
+
+.logout-dialog-actions button:focus-visible {
+    outline: 3px solid rgba(42, 115, 197, 0.35);
+    outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+    .logout-dialog {
+        padding: 1.35rem;
+    }
+
+    .logout-dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .logout-dialog-actions button {
+        width: 100%;
+    }
+}

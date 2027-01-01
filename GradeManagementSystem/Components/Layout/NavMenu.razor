@@ -1,8 +1,10 @@
 ﻿<script type="module" src="Components/Layout/NavMenu.razor.js"></script>
+@inject GradeManagementSystem.Services.IAuthSession AuthSession
+@using GradeManagementSystem.Components.Shared
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">GradeManagementSystem</a>
+        <a class="navbar-brand" href="home">GradeManagementSystem</a>
     </div>
 </div>
 
@@ -11,7 +13,7 @@
 <div id="nav-scrollable" class="nav-scrollable">
     <nav class="nav flex-column">
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+            <NavLink class="nav-link" href="home">
                 <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
             </NavLink>
         </div>
@@ -26,4 +28,30 @@
             </NavLink>
         </div>
     </nav>
+
+    <div class="logout-action">
+        <button class="logout-nav-button" type="button" @onclick="() => _showLogoutConfirmation = true">
+            <span class="logout-nav-icon" aria-hidden="true">↪</span>
+            Logout
+        </button>
+    </div>
 </div>
+
+<LogoutConfirmationDialog IsVisible="_showLogoutConfirmation"
+                           OnCancel="CancelLogout"
+                           OnConfirm="ConfirmLogout" />
+
+@code {
+    private bool _showLogoutConfirmation;
+
+    private void CancelLogout()
+    {
+        _showLogoutConfirmation = false;
+    }
+
+    private void ConfirmLogout()
+    {
+        _showLogoutConfirmation = false;
+        AuthSession.ClearSession();
+    }
+}

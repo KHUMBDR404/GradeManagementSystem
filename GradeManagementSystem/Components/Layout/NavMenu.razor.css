@@ -85,6 +85,46 @@
     display: none;
 }
 
+.logout-action {
+    padding: 0.75rem 0.75rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logout-nav-button {
+    display: flex;
+    width: 100%;
+    min-height: 2.9rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 0.45rem;
+    color: #e1e8f2;
+    background: transparent;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.logout-nav-button:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.logout-nav-button:focus-visible {
+    outline: 2px solid #9cc9f5;
+    outline-offset: 2px;
+}
+
+.logout-nav-icon {
+    display: inline-grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
 .navbar-toggler:checked ~ .nav-scrollable {
     display: block;
 }

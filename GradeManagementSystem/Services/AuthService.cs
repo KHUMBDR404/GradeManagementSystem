@@ -1,77 +1,170 @@
-using System.Net;
-using System.Net.Http.Json;
-using System.Text.Json;
-using Microsoft.Extensions.Configuration;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using SQLite;
 
 namespace GradeManagementSystem.Services;
 
 public sealed class AuthService : IAuthService
 {
-    private const string LoginEndpoint = "/api/auth/login";
-    private readonly HttpClient _httpClient;
-    private readonly string? _apiBaseUrl;
+    private const int PasswordHashIterations = 600_000;
+    private const int SaltSize = 16;
+    private const int HashSize = 32;
+    private const int MinimumSupportedIterations = 100_000;
+    private const int MaximumSupportedIterations = 1_000_000;
+    private static readonly Regex UsernamePattern = new(
+        "^[A-Za-z0-9._-]{3,50}$",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-    public AuthService(HttpClient httpClient, IConfiguration configuration)
+    private readonly ILocalAccountRepository _accounts;
+
+    public AuthService(ILocalAccountRepository accounts)
     {
-        _httpClient = httpClient;
-        _apiBaseUrl = configuration["Authentication:ApiBaseUrl"];
+        _accounts = accounts;
+    }
+
+    public async Task<AuthServiceStatus> GetStatusAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var hasAdministrator = await _accounts.HasAdministratorAsync(cancellationToken);
+            return new AuthServiceStatus(!hasAdministrator, null);
+        }
+        catch (SQLiteException)
+        {
+            return new AuthServiceStatus(false, "The local authentication database is unavailable. Please restart the app and try again.");
+        }
+    }
+
+    public async Task<AuthResult> CreateInitialAdministratorAsync(
+        AdministratorSetupRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var username = request.Username.Trim();
+        if (!UsernamePattern.IsMatch(username))
+        {
+            return AuthResult.Failure("Use 3–50 characters: letters, numbers, periods, underscores, or hyphens.");
+        }
+
+        if (request.Password.Length < 12)
+        {
+            return AuthResult.Failure("Choose a password with at least 12 characters.");
+        }
+
+        var salt = RandomNumberGenerator.GetBytes(SaltSize);
+        var hash = await Task.Run(
+            () => Rfc2898DeriveBytes.Pbkdf2(
+                request.Password,
+                salt,
+                PasswordHashIterations,
+                HashAlgorithmName.SHA256,
+                HashSize),
+            cancellationToken);
+
+        try
+        {
+            var created = await _accounts.TryCreateInitialAdministratorAsync(
+                new LocalAccount
+                {
+                    Username = username,
+                    NormalizedUsername = NormalizeUsername(username),
+                    PasswordSalt = salt,
+                    PasswordHash = hash,
+                    PasswordHashIterations = PasswordHashIterations
+                },
+                cancellationToken);
+
+            return created
+                ? AuthResult.AccountCreated(username)
+                : AuthResult.Failure("An administrator account has already been set up.");
+        }
+        catch (SQLiteException)
+        {
+            return AuthResult.Failure("The administrator account could not be saved to the local database.");
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(salt);
+            CryptographicOperations.ZeroMemory(hash);
+        }
     }
 
     public async Task<AuthResult> LoginAsync(LoginRequest request, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrEmpty(request.Password))
         {
-            return AuthResult.Failure("Enter your username or email and password.");
+            return AuthResult.Failure("Enter your username and password.");
         }
-
-        if (string.IsNullOrWhiteSpace(_apiBaseUrl))
-        {
-            return AuthResult.Failure("The login service is not configured yet. Set Authentication:ApiBaseUrl in Resources/Raw/appsettings.json.");
-        }
-
-        if (!Uri.TryCreate(_apiBaseUrl, UriKind.Absolute, out var baseUri) ||
-            baseUri.Scheme != Uri.UriSchemeHttps ||
-            !string.IsNullOrEmpty(baseUri.UserInfo))
-        {
-            return AuthResult.Failure("The login service must use a valid HTTPS base URL.");
-        }
-
-        var endpoint = new Uri(baseUri, LoginEndpoint);
 
         try
         {
-            using var response = await _httpClient.PostAsJsonAsync(endpoint, request, cancellationToken);
+            var account = await _accounts.FindAdministratorByUsernameAsync(
+                request.Username,
+                cancellationToken);
 
-            if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+            if (account is null)
             {
                 return AuthResult.Failure("The username or password is incorrect.");
             }
 
-            if (!response.IsSuccessStatusCode)
+            bool isPasswordValid;
+            try
             {
-                return AuthResult.Failure("The login service returned an error. Please try again later.");
+                isPasswordValid = await Task.Run(
+                    () => IsPasswordValid(request.Password, account),
+                    cancellationToken);
+            }
+            finally
+            {
+                CryptographicOperations.ZeroMemory(account.PasswordSalt);
+                CryptographicOperations.ZeroMemory(account.PasswordHash);
             }
 
-            var loginResponse = await response.Content.ReadFromJsonAsync<LoginResponse>(cancellationToken: cancellationToken);
-
-            if (string.IsNullOrWhiteSpace(loginResponse?.AccessToken))
+            if (!isPasswordValid)
             {
-                return AuthResult.Failure("The login service returned an invalid response.");
+                return AuthResult.Failure("The username or password is incorrect.");
             }
 
-            return AuthResult.Success(loginResponse);
+            return AuthResult.Authenticated(account.Username);
         }
-        catch (HttpRequestException)
+        catch (SQLiteException)
         {
-            return AuthResult.Failure("Unable to reach the login service. Check your connection and try again.");
-        }
-        catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
-        {
-            return AuthResult.Failure("The login request timed out. Please try again.");
-        }
-        catch (JsonException)
-        {
-            return AuthResult.Failure("The login service returned an invalid response.");
+            return AuthResult.Failure("The local authentication database is unavailable. Please try again.");
         }
     }
+
+    public async Task<bool> AdministratorExistsAsync(
+        string username,
+        CancellationToken cancellationToken = default)
+    {
+        var account = await _accounts.FindAdministratorByUsernameAsync(username, cancellationToken);
+        return account is not null;
+    }
+
+    private static bool IsPasswordValid(string password, LocalAccount account)
+    {
+        if (account.PasswordSalt.Length != SaltSize ||
+            account.PasswordHash.Length != HashSize ||
+            account.PasswordHashIterations is < MinimumSupportedIterations or > MaximumSupportedIterations)
+        {
+            return false;
+        }
+
+        var candidateHash = Rfc2898DeriveBytes.Pbkdf2(
+            password,
+            account.PasswordSalt,
+            account.PasswordHashIterations,
+            HashAlgorithmName.SHA256,
+            HashSize);
+
+        try
+        {
+            return CryptographicOperations.FixedTimeEquals(candidateHash, account.PasswordHash);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(candidateHash);
+        }
+    }
+
+    private static string NormalizeUsername(string username) => username.Trim().ToUpperInvariant();
 }
